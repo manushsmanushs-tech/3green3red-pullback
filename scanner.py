@@ -16,7 +16,7 @@ MIN_STREAK       = 3          # minimum candles in the strong move
 MAX_STREAK       = 25         # maximum candles in the strong move
 PULLBACK_WINDOW  = 5          # candles allowed for the breakout after the pullback candle
 RR               = 2.0        # target = RR x risk
-LAST_ENTRY_TIME  = "15:00"    # no new entries on candles starting after this (use "11:30" to test morning only)
+LAST_ENTRY_TIME  = "10:10"    # no new entries on candles starting after this (10:10 candle closes 10:15)
 LAST_CANDLE_TIME = "15:10"    # last candle used (closes 15:15); open trades exit at its close
 MIN_RISK_PCT     = 0.05       # skip if SL distance < 0.05% of entry
 MAX_RISK_PCT     = None       # e.g. 2.0 to skip setups with SL wider than 2%, None = off
