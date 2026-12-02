@@ -1,0 +1,30 @@
+name: FnO Candle Signals
+
+on:
+  schedule:
+    - cron: "30 3 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test or live"
+        default: "test"
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    concurrency:
+      group: fno-signals
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python scanner.py
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MODE: ${{ github.event.inputs.mode || 'live' }}
