@@ -1,9 +1,15 @@
-!pip -q install yfinance
-
-import yfinance as yf, pandas as pd, numpy as np, matplotlib.pyplot as plt, re, requests, time
+import yfinance as yf, pandas as pd, numpy as np, re, requests, time
 from datetime import datetime
 from zoneinfo import ZoneInfo
-from google.colab import files
+
+try:                                   # running in Google Colab
+    from google.colab import files
+    IN_COLAB = True
+except ImportError:                    # running on GitHub Actions / local
+    IN_COLAB = False
+    import matplotlib
+    matplotlib.use("Agg")              # no display on the runner
+import matplotlib.pyplot as plt
 
 # ================= SETTINGS =================
 MIN_STREAK       = 3          # minimum candles in the strong move
@@ -232,7 +238,12 @@ else:
     print("\nLatest 15 trades:\n", T.drop(columns=["StreakBucket", "EntryHour"]).tail(15).to_string(index=False))
 
     plt.figure(figsize=(10, 4)); plt.plot(cum.values)
-    plt.title("Equity curve (cumulative R)"); plt.xlabel("Trade #"); plt.ylabel("R"); plt.grid(True); plt.show()
+    plt.title("Equity curve (cumulative R)"); plt.xlabel("Trade #"); plt.ylabel("R"); plt.grid(True)
+    if IN_COLAB:
+        plt.show()
+    else:
+        plt.savefig("equity_curve.png", dpi=120); plt.close()
 
     T.drop(columns=["StreakBucket", "EntryHour"]).to_csv("pullback_breakout_backtest.csv", index=False)
-    files.download("pullback_breakout_backtest.csv")
+    if IN_COLAB:
+        files.download("pullback_breakout_backtest.csv")
